@@ -28,7 +28,7 @@ public class CourseRepository {
 
     public List<Course> search(String q) {
         String like = "%" + q + "%";
-        return db.query("SELECT * FROM courses WHERE name LIKE ? OR teacher LIKE ? OR description LIKE ? OR room LIKE ? ORDER BY name",
+        return db.query("SELECT * FROM courses WHERE name LIKE ? ESCAPE '\\' OR teacher LIKE ? ESCAPE '\\' OR description LIKE ? ESCAPE '\\' OR room LIKE ? ESCAPE '\\' ORDER BY name",
                 CourseRepository::map, like, like, like, like);
     }
 
@@ -55,7 +55,7 @@ public class CourseRepository {
         c.setDescription(rs.getString("description"));
         c.setRoom(rs.getString("room"));
         String color = rs.getString("color");
-        if (color != null) c.setColor(color);
+        c.setColor(color != null ? color : "#4f6bed");
         c.setGradingMode(GradingMode.parse(rs.getString("grading_mode")));
         c.setCreatedAt(Rows.dateTime(rs, "created_at"));
         return c;

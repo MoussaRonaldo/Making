@@ -27,7 +27,7 @@ public class ExtracurricularRepository {
 
     public List<Extracurricular> search(String q) {
         String like = "%" + q + "%";
-        return db.query("SELECT * FROM activities WHERE name LIKE ? OR description LIKE ? OR notes LIKE ? OR role LIKE ? ORDER BY name",
+        return db.query("SELECT * FROM activities WHERE name LIKE ? ESCAPE '\\' OR description LIKE ? ESCAPE '\\' OR notes LIKE ? ESCAPE '\\' OR role LIKE ? ESCAPE '\\' ORDER BY name",
                 ExtracurricularRepository::map, like, like, like, like);
     }
 
@@ -53,7 +53,7 @@ public class ExtracurricularRepository {
         e.setDescription(rs.getString("description"));
         e.setNotes(rs.getString("notes"));
         String color = rs.getString("color");
-        if (color != null) e.setColor(color);
+        e.setColor(color != null ? color : "#8e4ec6");
         e.setCreatedAt(Rows.dateTime(rs, "created_at"));
         return e;
     }

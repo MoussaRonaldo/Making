@@ -47,7 +47,7 @@ public class AssignmentRepository {
 
     public List<Assignment> search(String q) {
         String like = "%" + q + "%";
-        return db.query("SELECT * FROM assignments WHERE title LIKE ? OR description LIKE ? OR notes LIKE ?" + ORDER,
+        return db.query("SELECT * FROM assignments WHERE title LIKE ? ESCAPE '\\' OR description LIKE ? ESCAPE '\\' OR notes LIKE ? ESCAPE '\\'" + ORDER,
                 AssignmentRepository::map, like, like, like);
     }
 

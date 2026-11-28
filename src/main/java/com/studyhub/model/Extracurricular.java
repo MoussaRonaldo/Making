@@ -10,7 +10,7 @@ public class Extracurricular {
     private String role;
     private String description;
     private String notes;
-    private String color = "#8e4ec6";
+    private String color;
     private LocalDateTime createdAt;
 
     public Extracurricular() {}

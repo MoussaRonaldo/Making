@@ -244,6 +244,16 @@ class WorkflowTest {
     }
 
     @Test
+    void searchTreatsWildcardsLiterally() {
+        ctx.tasks.save(new Task("Score 100% on quiz"));
+        ctx.tasks.save(new Task("Read file_name docs"));
+        ctx.tasks.save(new Task("Read filename docs"));
+        assertEquals(1, ctx.search.search("100%").tasks().size());
+        assertEquals(1, ctx.search.search("file_name").tasks().size(), "underscore is not a wildcard");
+        assertEquals(2, ctx.search.search("read").tasks().size(), "search is case-insensitive");
+    }
+
+    @Test
     void deletingCourseCascadesAssignmentsButKeepsLinkedTasks() {
         Course c = course("Biology");
         Assignment a = assignment(c, "Cell project", AssignmentType.PROJECT, TODAY.plusDays(3), 100);

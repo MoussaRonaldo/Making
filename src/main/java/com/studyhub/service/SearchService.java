@@ -40,7 +40,7 @@ public class SearchService {
     }
 
     public Results search(String raw) {
-        String q = raw == null ? "" : raw.trim().replace("%", "\\%");
+        String q = raw == null ? "" : raw.trim().replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_");
         if (q.isEmpty()) return new Results("", List.of(), List.of(), List.of(), List.of(), List.of(), List.of());
         CalendarService.Context ctx = calendar.context();
         List<CalendarEntry> as = new ArrayList<>(), ts = new ArrayList<>();

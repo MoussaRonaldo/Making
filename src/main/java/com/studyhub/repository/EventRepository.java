@@ -32,7 +32,7 @@ public class EventRepository {
 
     public List<Event> search(String q) {
         String like = "%" + q + "%";
-        return db.query("SELECT * FROM events WHERE title LIKE ? OR description LIKE ? OR location LIKE ? OR notes LIKE ?" + ORDER,
+        return db.query("SELECT * FROM events WHERE title LIKE ? ESCAPE '\\' OR description LIKE ? ESCAPE '\\' OR location LIKE ? ESCAPE '\\' OR notes LIKE ? ESCAPE '\\'" + ORDER,
                 EventRepository::map, like, like, like, like);
     }
 

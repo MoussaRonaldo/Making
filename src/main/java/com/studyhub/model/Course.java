@@ -10,7 +10,7 @@ public class Course {
     private String teacher;
     private String description;
     private String room;
-    private String color = "#4f6bed";
+    private String color;
     private GradingMode gradingMode = GradingMode.POINTS;
     private LocalDateTime createdAt;
 
